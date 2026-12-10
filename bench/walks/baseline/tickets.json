@@ -1,0 +1,9 @@
+{
+  "shopId": "tickets",
+  "walker": "baseline",
+  "sector": "tickets",
+  "quantity": 1,
+  "completed": false,
+  "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+  "steps": []
+}

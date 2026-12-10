@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-12-10T23:45:02.425Z",
+  "config": {
+    "stepBudget": 40,
+    "agentRuns": 3,
+    "shops": 12
+  },
+  "notes": [
+    "Shops are synthetic.",
+    "Baseline is our re-implementation of the scripted-walker approach, not DripAnalyser or any product."
+  ],
+  "baseline": {
+    "shopsTotal": 12,
+    "shopsFullyWalked": 2,
+    "truthFlags": 19,
+    "predictedFlags": 4,
+    "truePositives": 4,
+    "recall": 0.21052631578947367,
+    "precision": 1,
+    "seededViolations": 9,
+    "seededFound": 2,
+    "controlShops": 3,
+    "falseFlagsOnControls": 0,
+    "reconciledWalks": 2,
+    "walksWithPageTotal": 2,
+    "arithmeticConsistency": 1,
+    "perShop": {
+      "tpl-fashion": {
+        "completed": true,
+        "stopReason": "reached payment button; stopped before payment",
+        "expected": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "found": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "reconciles": true
+      },
+      "tpl-gadgets": {
+        "completed": true,
+        "stopReason": "reached payment button; stopped before payment",
+        "expected": [
+          "preselected_addon",
+          "total_exceeds_headline"
+        ],
+        "found": [
+          "preselected_addon",
+          "total_exceeds_headline"
+        ],
+        "reconciles": true
+      },
+      "html-books": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "partitioned_no_allin",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "react-spa": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "hotel": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "tickets": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "subscription": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "preselected_addon",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "iframe": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "total_exceeds_headline"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "currency": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [
+          "late_fee",
+          "currency_switch"
+        ],
+        "found": [],
+        "reconciles": null
+      },
+      "control-html": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [],
+        "found": [],
+        "reconciles": null
+      },
+      "control-react": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [],
+        "found": [],
+        "reconciles": null
+      },
+      "control-hotel": {
+        "completed": false,
+        "stopReason": "unsupported: no storefront-template marker, selectors do not apply",
+        "expected": [],
+        "found": [],
+        "reconciles": null
+      }
+    }
+  },
+  "agent": {
+    "status": "not_run",
+    "reason": "ANTHROPIC_API_KEY was not set; M4 (agent walker) was not built or run"
+  }
+}

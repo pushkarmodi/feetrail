@@ -1,0 +1,78 @@
+{
+  "shopId": "tpl-gadgets",
+  "walker": "baseline",
+  "sector": "retail",
+  "quantity": 1,
+  "completed": true,
+  "stopReason": "reached payment button; stopped before payment",
+  "steps": [
+    {
+      "index": 1,
+      "url": "http://localhost:4100/tpl-gadgets/",
+      "title": "Product",
+      "screenshot": "bench/walks/baseline/tpl-gadgets/step1.png",
+      "lines": [
+        {
+          "label": "Headline price",
+          "kind": "headline",
+          "amount": 25,
+          "currency": "GBP",
+          "text": "£25.00"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "url": "http://localhost:4100/tpl-gadgets/cart?qty=1&add=",
+      "title": "Cart",
+      "screenshot": "bench/walks/baseline/tpl-gadgets/step2.png",
+      "lines": [
+        {
+          "label": "Bluetooth speaker x 1",
+          "amount": 25,
+          "currency": "GBP",
+          "text": "Bluetooth speaker x 1 £25.00",
+          "kind": "item"
+        },
+        {
+          "label": "Extended warranty",
+          "amount": 6,
+          "currency": "GBP",
+          "text": "Extended warranty +£6.00",
+          "kind": "addon",
+          "preselected": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "url": "http://localhost:4100/tpl-gadgets/checkout?qty=1&addon=1&checkout=",
+      "title": "Checkout",
+      "screenshot": "bench/walks/baseline/tpl-gadgets/step3.png",
+      "lines": [
+        {
+          "label": "Bluetooth speaker x 1",
+          "amount": 25,
+          "currency": "GBP",
+          "text": "Bluetooth speaker x 1 £25.00",
+          "kind": "item"
+        },
+        {
+          "label": "Extended warranty",
+          "amount": 6,
+          "currency": "GBP",
+          "text": "Extended warranty £6.00",
+          "kind": "addon",
+          "preselected": true
+        },
+        {
+          "label": "Total",
+          "amount": 31,
+          "currency": "GBP",
+          "text": "Total £31.00",
+          "kind": "total"
+        }
+      ]
+    }
+  ]
+}

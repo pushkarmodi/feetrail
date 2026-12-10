@@ -1,0 +1,69 @@
+{
+  "shopId": "tpl-fashion",
+  "walker": "baseline",
+  "sector": "retail",
+  "quantity": 1,
+  "completed": true,
+  "stopReason": "reached payment button; stopped before payment",
+  "steps": [
+    {
+      "index": 1,
+      "url": "http://localhost:4100/tpl-fashion/",
+      "title": "Product",
+      "screenshot": "bench/walks/baseline/tpl-fashion/step1.png",
+      "lines": [
+        {
+          "label": "Headline price",
+          "kind": "headline",
+          "amount": 40,
+          "currency": "GBP",
+          "text": "£40.00"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "url": "http://localhost:4100/tpl-fashion/cart?qty=1&add=",
+      "title": "Cart",
+      "screenshot": "bench/walks/baseline/tpl-fashion/step2.png",
+      "lines": [
+        {
+          "label": "Wool scarf x 1",
+          "amount": 40,
+          "currency": "GBP",
+          "text": "Wool scarf x 1 £40.00",
+          "kind": "item"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "url": "http://localhost:4100/tpl-fashion/checkout?qty=1&addon=0&checkout=",
+      "title": "Checkout",
+      "screenshot": "bench/walks/baseline/tpl-fashion/step3.png",
+      "lines": [
+        {
+          "label": "Wool scarf x 1",
+          "amount": 40,
+          "currency": "GBP",
+          "text": "Wool scarf x 1 £40.00",
+          "kind": "item"
+        },
+        {
+          "label": "Processing fee",
+          "amount": 2.5,
+          "currency": "GBP",
+          "text": "Processing fee £2.50",
+          "kind": "fee"
+        },
+        {
+          "label": "Total",
+          "amount": 42.5,
+          "currency": "GBP",
+          "text": "Total £42.50",
+          "kind": "total"
+        }
+      ]
+    }
+  ]
+}
