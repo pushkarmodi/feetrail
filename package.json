@@ -1,0 +1,33 @@
+{
+  "name": "feetrail",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "shops": "tsx shops/server.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "baseline": "tsx src/baseline/run.ts",
+    "bench": "tsx bench/run.ts",
+    "report": "tsx src/report/html.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "private": true
+}

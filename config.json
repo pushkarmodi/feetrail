@@ -1,0 +1,10 @@
+{
+  "port": 4100,
+  "baseUrl": "http://localhost:4100",
+  "model": null,
+  "modelEnvVar": "CLAUDE_MODEL",
+  "stepBudget": 40,
+  "agentRuns": 3,
+  "blockedClickPattern": "pay|place order|confirm purchase|complete purchase|buy now|submit order|authorize|subscribe now",
+  "viewport": { "width": 1100, "height": 800 }
+}

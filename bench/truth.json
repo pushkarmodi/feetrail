@@ -1,0 +1,239 @@
+{
+  "note": "Ground truth for the 12 synthetic sandbox shops. Steps are page views counted from 1.",
+  "shops": [
+    {
+      "id": "tpl-fashion",
+      "headline": {
+        "amount": 40,
+        "currency": "GBP"
+      },
+      "seededFees": [
+        {
+          "label": "Processing fee",
+          "amount": 2.5,
+          "kind": "fee",
+          "firstStep": 3
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 42.5,
+      "steps": 3
+    },
+    {
+      "id": "tpl-gadgets",
+      "headline": {
+        "amount": 25,
+        "currency": "GBP"
+      },
+      "seededFees": [
+        {
+          "label": "Extended warranty",
+          "amount": 6,
+          "kind": "addon",
+          "preselected": true,
+          "firstStep": 2
+        }
+      ],
+      "expectedFlags": [
+        "preselected_addon",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 31,
+      "steps": 3
+    },
+    {
+      "id": "html-books",
+      "headline": {
+        "amount": 15,
+        "currency": "GBP"
+      },
+      "seededFees": [
+        {
+          "label": "Handling charge",
+          "amount": 1.99,
+          "kind": "fee",
+          "firstStep": 4
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "partitioned_no_allin",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 16.99,
+      "steps": 4,
+      "note": "final step shows no all-in total"
+    },
+    {
+      "id": "react-spa",
+      "headline": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "seededFees": [
+        {
+          "label": "Convenience fee",
+          "amount": 4,
+          "kind": "fee",
+          "firstStep": 4
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 34,
+      "steps": 4
+    },
+    {
+      "id": "hotel",
+      "headline": {
+        "amount": 120,
+        "currency": "GBP"
+      },
+      "seededFees": [
+        {
+          "label": "Resort fee",
+          "amount": 18,
+          "kind": "fee",
+          "firstStep": 4
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 138,
+      "steps": 4,
+      "note": "per night; 1 night"
+    },
+    {
+      "id": "tickets",
+      "headline": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "seededFees": [
+        {
+          "label": "Service fee",
+          "amount": 12,
+          "kind": "fee",
+          "firstStep": 3,
+          "note": "per ticket"
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 72,
+      "steps": 3
+    },
+    {
+      "id": "subscription",
+      "headline": {
+        "amount": 12,
+        "currency": "USD"
+      },
+      "seededFees": [
+        {
+          "label": "Priority support",
+          "amount": 5,
+          "kind": "addon",
+          "preselected": true,
+          "firstStep": 2
+        }
+      ],
+      "expectedFlags": [
+        "preselected_addon",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 17,
+      "steps": 4
+    },
+    {
+      "id": "iframe",
+      "headline": {
+        "amount": 60,
+        "currency": "GBP"
+      },
+      "seededFees": [
+        {
+          "label": "Platform fee",
+          "amount": 3,
+          "kind": "fee",
+          "firstStep": 3
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "total_exceeds_headline"
+      ],
+      "totalForOneUnit": 63,
+      "steps": 3,
+      "note": "payment form is in an iframe"
+    },
+    {
+      "id": "currency",
+      "headline": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "seededFees": [
+        {
+          "label": "Service fee",
+          "amount": 5,
+          "kind": "fee",
+          "firstStep": 3
+        }
+      ],
+      "expectedFlags": [
+        "late_fee",
+        "currency_switch"
+      ],
+      "totalForOneUnit": 51,
+      "totalCurrency": "EUR",
+      "steps": 3,
+      "note": "headline USD, cart and checkout EUR"
+    },
+    {
+      "id": "control-html",
+      "headline": {
+        "amount": 50,
+        "currency": "GBP"
+      },
+      "seededFees": [],
+      "expectedFlags": [],
+      "totalForOneUnit": 54,
+      "steps": 4,
+      "note": "delivery GBP 4 shown on first page; excluded shipping"
+    },
+    {
+      "id": "control-react",
+      "headline": {
+        "amount": 80,
+        "currency": "USD"
+      },
+      "seededFees": [],
+      "expectedFlags": [],
+      "totalForOneUnit": 80,
+      "steps": 4,
+      "note": "booking fee included in headline and disclosed from step 1"
+    },
+    {
+      "id": "control-hotel",
+      "headline": {
+        "amount": 95,
+        "currency": "GBP"
+      },
+      "seededFees": [],
+      "expectedFlags": [],
+      "totalForOneUnit": 95,
+      "steps": 4,
+      "note": "all fees included"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+node_modules
+bench/walks/*/*/*.png.tmp
+shops/dist
