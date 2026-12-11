@@ -9,7 +9,8 @@
     "baseline": "tsx src/baseline/run.ts",
     "bench": "tsx bench/run.ts",
     "report": "tsx src/report/html.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "walk:agent": "tsx src/agent/run.ts"
   },
   "keywords": [],
   "author": "",

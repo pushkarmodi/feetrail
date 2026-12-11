@@ -4,8 +4,9 @@ Drip-pricing audits for any checkout, under UK, US, EU and India rules, with ari
 
 ## Status
 
-Built: M1 (12 sandbox shops + `bench/truth.json`), M2 (ledger, reconciler, 4 rule packs, 16 unit tests), M3 (scripted baseline), baseline half of M5, M6 (report).
-**Not built: M4 (Claude agent walker).** `ANTHROPIC_API_KEY` was not set in the build environment, so the agent column of the benchmark is empty. Nothing about FeeTrail-agent performance is claimed here.
+Built: M1 (12 sandbox shops + `bench/truth.json`), M2 (ledger, reconciler, 4 rule packs), M3 (scripted baseline), M4 (Claude agent walker), M5 harness, M6 (report). 25 unit tests pass.
+
+**The agent walker is implemented but has not been benchmarked live.** It is covered by unit tests with a mocked Anthropic client (including payment-click blocking and the 40-action budget), but it has never been run against the real API, so the agent column of the benchmark is empty and nothing about its accuracy is claimed. Bring your own key to measure it.
 
 ## Headline numbers (from `bench/results.json`, generated 2026-12-10T23:45:02.425Z)
 
@@ -31,7 +32,16 @@ export ANTHROPIC_API_KEY=sk-ant-...   # or export it in your shell; it is read o
 export CLAUDE_MODEL=...         # optional; defaults to the newest Sonnet from the models API
 ```
 
-**Agent walker status: unmeasured.** The walker (M4) is designed but not implemented in this repo yet, and no agent results exist. Once it is built, `npm run bench` will pick up agent walks from `bench/walks/agent/run1..3`. The numbers below are scripted-baseline only.
+**Agent walker status: implemented, unmeasured.** With a key set:
+
+```
+npm run walk:agent                 # 12 shops x 3 runs (config.json agentRuns), writes bench/walks/agent/run1..3
+npm run walk:agent -- --shop hotel --runs 1
+npm run bench                      # evaluates saved agent walks next to the baseline
+npm run report
+```
+
+Without a key, `walk:agent` exits with a clear message. The model is read from `CLAUDE_MODEL` (else the newest Sonnet from the models API); budget is 40 actions per shop; token usage is logged to `bench/walks/agent/usage.json` (no dollar cost is estimated). Safety is enforced in code (`src/guard.ts`): clicks on pay / place order / confirm purchase-like elements are blocked, and only obviously fake form data can be typed. The numbers below are scripted-baseline only.
 
 ## Run it
 
@@ -39,7 +49,7 @@ export CLAUDE_MODEL=...         # optional; defaults to the newest Sonnet from t
 npm install && npx playwright install chromium
 npm run shops    # serve the 12 shops on config.json port
 npm run smoke    # load each shop
-npm test         # reconciler + rule-pack tests
+npm test         # reconciler, rule-pack, guard and mocked-agent tests
 npm run bench    # baseline walks, writes bench/results.json, prints table
 npm run report   # writes report/index.html from saved walks
 ```
@@ -50,4 +60,5 @@ npm run report   # writes report/index.html from saved walks
 - Ground truth in `bench/truth.json` was written by hand alongside the shops; shop pages were not independently audited.
 - Rule packs use the fixed summaries supplied in the brief, with no further legal research. Flags with no rule in a pack are shown as `not_assessed`.
 - Quantity-based fees (e.g. per-ticket) are reconciled from the walk the walker records; the sandbox has no tax-inclusive/exclusive edge cases.
+- The agent walker's real-API behaviour is untested: the live model may mis-click, mislabel prices or exhaust the budget on some shops. Evidence text is checked against the page DOM, but labels and kinds come from the model.
 - Nothing is ever paid: payment-like clicks are blocked in code (`src/guard.ts`) and the fake pay buttons do nothing.
