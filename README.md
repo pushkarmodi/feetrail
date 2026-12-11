@@ -19,6 +19,20 @@ Scripted baseline (our re-implementation of the scripted-walker approach, NOT Dr
 
 FeeTrail agent: not run (M4 pending an API key).
 
+## Quick start (bring your own key)
+
+FeeTrail does not ship an API key. The baseline, reconciler, shops and report need no key. The Claude agent walker (M4) needs your own Anthropic key:
+
+```
+git clone <this repo> && cd feetrail
+npm install && npx playwright install chromium
+cp .env.example .env            # then put your key after ANTHROPIC_API_KEY=
+export ANTHROPIC_API_KEY=sk-ant-...   # or export it in your shell; it is read only from this env var
+export CLAUDE_MODEL=...         # optional; defaults to the newest Sonnet from the models API
+```
+
+**Agent walker status: unmeasured.** The walker (M4) is designed but not implemented in this repo yet, and no agent results exist. Once it is built, `npm run bench` will pick up agent walks from `bench/walks/agent/run1..3`. The numbers below are scripted-baseline only.
+
 ## Run it
 
 ```
